@@ -6295,7 +6295,7 @@ func (portal *Portal) createMatrixRoomInLoop(ctx context.Context, source *UserLo
 		!portal.Bridge.Background {
 		pastUnreadThreshold := portal.doForwardBackfill(ctx, source, nil, backfillBundle)
 		isFavourite := info.UserLocal != nil && info.UserLocal.Tag != nil && *info.UserLocal.Tag == event.RoomTagFavourite
-		markDone = markDone || (archiveIfOld && pastUnreadThreshold && !isFavourite)
+		markDone = portal.Bridge.Config.Backfill.ShouldArchiveOnCreate(markDone, archiveIfOld, pastUnreadThreshold, isFavourite)
 	}
 	if markDone {
 		if dp, ok := source.User.DoublePuppet(ctx).(MarkAsDoneMatrixAPI); ok {

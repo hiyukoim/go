@@ -165,6 +165,7 @@ func doUpgrade(helper up.Helper) {
 	helper.Copy(up.Int, "backfill", "max_initial_messages")
 	helper.Copy(up.Int, "backfill", "max_catchup_messages")
 	helper.Copy(up.Int, "backfill", "unread_hours_threshold")
+	helper.Copy(up.Bool, "backfill", "archive_old_chats")
 	helper.Copy(up.Int, "backfill", "threads", "max_initial_messages")
 	helper.Copy(up.Bool, "backfill", "queue", "enabled")
 	helper.Copy(up.Bool, "backfill", "queue", "manual")

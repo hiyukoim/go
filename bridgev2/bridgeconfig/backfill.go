@@ -11,9 +11,16 @@ type BackfillConfig struct {
 	MaxInitialMessages   int  `yaml:"max_initial_messages"`
 	MaxCatchupMessages   int  `yaml:"max_catchup_messages"`
 	UnreadHoursThreshold int  `yaml:"unread_hours_threshold"`
+	ArchiveOldChats      bool `yaml:"archive_old_chats"`
 
 	Threads BackfillThreadsConfig `yaml:"threads"`
 	Queue   BackfillQueueConfig   `yaml:"queue"`
+}
+
+// ShouldArchiveOnCreate preserves explicit remote archives and makes age-based
+// archiving an independent opt-in, without changing the unread threshold.
+func (bc BackfillConfig) ShouldArchiveOnCreate(explicitlyArchived, isResync, pastUnreadThreshold, isFavourite bool) bool {
+	return explicitlyArchived || (bc.ArchiveOldChats && isResync && pastUnreadThreshold && !isFavourite)
 }
 
 type BackfillThreadsConfig struct {
